@@ -1,0 +1,18 @@
+image:
+  repository: ""
+  tag: ""
+  pullPolicy: IfNotPresent
+
+# Supply an existing secret containing DATABASE_URL, JWT_SECRET and
+# CREDENTIALS_ENCRYPTION_KEY, plus GitHub App credentials if required.
+existingSecret: ""
+frontendURL: ""
+backendURL: ""
+service:
+  port: 80
+ingress:
+  enabled: false
+  className: ""
+  host: ""
+  tlsSecretName: ""
+resources: {}

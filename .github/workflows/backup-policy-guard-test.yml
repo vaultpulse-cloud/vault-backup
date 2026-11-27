@@ -1,0 +1,36 @@
+name: Backup Policy Guard tests
+
+on:
+  pull_request:
+    paths:
+      - "backup-policy-guard/**"
+      - ".github/workflows/backup-policy-guard-test.yml"
+  push:
+    branches: [main]
+    paths:
+      - "backup-policy-guard/**"
+      - ".github/workflows/backup-policy-guard-test.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: backup-policy-guard
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: backup-policy-guard/package-lock.json
+      - run: npm ci
+      - run: npm test
+      - run: npm run build
+      - run: |
+          mkdir -p "$RUNNER_TEMP/guard-smoke"
+          printf 'resource "aws_db_instance" "example" { backup_retention_period = 1 }\n' > "$RUNNER_TEMP/guard-smoke/example.tf"
+          INPUT_SCAN_PATH="$RUNNER_TEMP/guard-smoke" INPUT_FAIL_ON=never node dist/index.js

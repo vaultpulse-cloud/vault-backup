@@ -1,0 +1,16 @@
+{
+  "name": "backup-policy-guard",
+  "version": "0.1.0",
+  "private": true,
+  "description": "GitHub Action that checks AWS backup controls in Terraform and CloudFormation",
+  "scripts": {
+    "build": "ncc build src/index.js -o dist",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "yaml": "^2.8.1"
+  },
+  "devDependencies": {
+    "@vercel/ncc": "^0.38.3"
+  }
+}

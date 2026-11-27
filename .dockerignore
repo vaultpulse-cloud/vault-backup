@@ -1,0 +1,11 @@
+.git
+.env
+.env.*
+**/node_modules
+frontend/.next
+frontend/out
+server
+terraform
+backup-policy-guard
+**/*.pem
+**/*.key

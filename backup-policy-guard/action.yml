@@ -1,0 +1,23 @@
+name: Vault Backup Backup Policy Guard
+description: Check Terraform and CloudFormation for missing AWS backup controls
+author: Vault Backup
+branding:
+  icon: shield
+  color: blue
+inputs:
+  scan-path:
+    description: Repository directory to scan
+    required: false
+    default: .
+  fail-on:
+    description: Fail the action when findings meet this level (warning, error, or never)
+    required: false
+    default: warning
+outputs:
+  finding-count:
+    description: Number of backup policy findings
+  files-scanned:
+    description: Number of Terraform and CloudFormation files scanned
+runs:
+  using: node24
+  main: dist/index.js
