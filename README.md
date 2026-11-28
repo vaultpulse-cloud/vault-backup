@@ -86,6 +86,7 @@ Configure ingress and TLS for your cluster using `ingress.enabled`, `ingress.hos
 - [Kubernetes with Helm](docs/kubernetes.md)
 - [Amazon ECS on Fargate](docs/ecs.md)
 - [Terraform deployment to an existing ECS environment](docs/terraform-ecs.md)
+- [Project website and GitHub Pages setup](docs/pages.md)
 
 These are early-release guides; the Kubernetes and ECS deployments have not yet been verified against live infrastructure. Test with non-critical repositories and rehearse restores before production use.
 

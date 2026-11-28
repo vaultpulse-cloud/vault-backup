@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Vault Backup is an open-source, self-hosted GitHub repository backup tool. Store snapshots in your own S3 or Azure Blob Storage.">
+  <meta name="theme-color" content="#020617">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Vault Backup | Open-source GitHub backups">
+  <meta property="og:description" content="Back up your GitHub repositories on infrastructure you control.">
+  <title>Vault Backup | Open-source GitHub backups</title>
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="./" aria-label="Vault Backup home"><img src="assets/vaultpulse-logo.png" alt="VaultPulse"><span> / Vault Backup</span></a>
+      <nav class="nav" aria-label="Main navigation">
+        <a href="#features">Features</a><a href="#how-it-works">How it works</a><a href="docs.html">Documentation</a><a href="roadmap.html">Roadmap</a>
+      </nav>
+      <a class="button button-small button-outline header-action" href="https://github.com/vaultpulse-cloud/vault-backup">GitHub <span aria-hidden="true">↗</span></a>
+    </div>
+  </header>
+  <main id="main">
+    <section class="hero container">
+      <div class="eyebrow pill"><span class="status-dot"></span> OPEN SOURCE · SELF-HOSTED · MIT LICENSED</div>
+      <h1>Protect your code.<br><span class="gradient-text">Own your backups.</span></h1>
+      <p class="hero-copy">Vault Backup helps you back up GitHub repositories to storage you control. Run it on your infrastructure, keep an independent copy of your Git data, and practice recovery on your terms.</p>
+      <div class="actions">
+        <a class="button button-primary" href="docs.html">Get started <span aria-hidden="true">→</span></a>
+        <a class="button button-outline" href="https://github.com/vaultpulse-cloud/vault-backup">Explore on GitHub <span aria-hidden="true">↗</span></a>
+      </div>
+      <p class="hero-note">Early release. Test with non-critical repositories and verify restores before relying on it.</p>
+      <div class="pipeline" aria-label="Backup workflow">
+        <div class="pipeline-top"><span><span class="terminal-dot"></span> YOUR REPOSITORIES, YOUR INFRASTRUCTURE</span><span class="mono">VAULT BACKUP</span></div>
+        <div class="pipeline-flow">
+          <div class="flow-node"><span class="flow-icon">⑂</span><div><strong>GitHub</strong><small>Repositories &amp; Git LFS</small></div></div>
+          <span class="flow-arrow" aria-hidden="true">→</span>
+          <div class="flow-node"><span class="flow-icon">◇</span><div><strong>Vault Backup</strong><small>Self-hosted on your infrastructure</small></div></div>
+          <span class="flow-arrow" aria-hidden="true">→</span>
+          <div class="flow-node"><span class="flow-icon">▱</span><div><strong>Your storage</strong><small>Amazon S3 or Azure Blob</small></div></div>
+        </div>
+        <div class="pipeline-bottom"><span>BACKUP</span><span>MONITOR</span><span>RESTORE</span><span class="pipeline-detail">Built to make recovery part of the plan.</span></div>
+      </div>
+    </section>
+
+    <section class="section container" id="features">
+      <div class="section-heading"><span class="eyebrow">THE PROJECT</span><h2>A safer place for the work<br><span class="muted-heading">you can't replace.</span></h2><p>Open-source tooling for teams that want to understand and control their repository recovery process.</p></div>
+      <div class="card-grid">
+        <article class="card"><span class="card-icon">⑂</span><h3>Preserve Git history</h3><p>Schedule daily or on-demand snapshots of selected repositories, including branches, tags and Git LFS objects.</p></article>
+        <article class="card"><span class="card-icon">▱</span><h3>Bring your own storage</h3><p>Keep repository archives in an Amazon S3 bucket or Azure Blob container that you manage.</p></article>
+        <article class="card"><span class="card-icon">↶</span><h3>Plan for recovery</h3><p>Restore Git data into an eligible empty repository or a new repository in a connected organization, including bulk restores.</p></article>
+        <article class="card"><span class="card-icon">◎</span><h3>See backup activity</h3><p>Review run history, backup health and recovery-readiness reports from a single dashboard.</p></article>
+        <article class="card"><span class="card-icon">⌘</span><h3>Run it your way</h3><p>Deploy with Docker Compose or use the Helm chart. The application and its background worker run together.</p></article>
+        <article class="card"><span class="card-icon">◇</span><h3>Built in the open</h3><p>Inspect the source, report problems and contribute improvements. No subscription or repository quotas.</p></article>
+      </div>
+    </section>
+
+    <section class="section section-band" id="how-it-works">
+      <div class="container">
+        <div class="section-heading"><span class="eyebrow">HOW IT WORKS</span><h2>From repository to recovery.</h2><p>A straightforward workflow, backed by infrastructure you choose.</p></div>
+        <div class="steps">
+          <article><span class="step-number">01</span><h3>Deploy</h3><p>Run the application with PostgreSQL and configure your own GitHub App.</p></article>
+          <article><span class="step-number">02</span><h3>Connect</h3><p>Connect an account or organization, test your storage destination and select repositories.</p></article>
+          <article><span class="step-number">03</span><h3>Back up &amp; restore</h3><p>Monitor snapshots and regularly rehearse restoring them to an eligible destination.</p></article>
+        </div>
+        <div class="notice"><strong>Know the boundaries.</strong> Restores cover Git data, not repository settings, secrets, branch protections, issues or pull requests. Personal destinations need a pre-created empty repository. Back up PostgreSQL and the encryption key separately. <a href="docs.html#recovery">Read recovery notes →</a></div>
+      </div>
+    </section>
+
+    <section class="section container" id="community">
+      <div class="community-card">
+        <div><span class="eyebrow">BUILD WITH US</span><h2>Open source is a journey.<br><span class="gradient-text">Let's build it together.</span></h2><p>Vault Backup is early in its journey. We welcome feedback, real-world testing and contributions as we work toward a more resilient, community-led project.</p><div class="actions actions-left"><a class="button button-primary" href="https://github.com/vaultpulse-cloud/vault-backup/issues">Join the conversation <span aria-hidden="true">↗</span></a><a class="text-link" href="roadmap.html">Explore the roadmap →</a></div></div>
+        <div class="community-aside"><span class="eyebrow">PROJECT DIRECTION</span><h3>Cloud-native, community-driven</h3><p>We aspire to apply to the CNCF Sandbox. Vault Backup is an independent project and is not currently a CNCF project.</p><a class="text-link" href="roadmap.html#community">See the community goals →</a></div>
+      </div>
+    </section>
+  </main>
+  <footer class="footer"><div class="container footer-inner"><span><strong>Vault Backup</strong> <span class="footer-muted">an open-source project from VaultPulse</span></span><nav aria-label="Footer navigation"><a href="docs.html">Documentation</a><a href="roadmap.html">Roadmap</a><a href="https://github.com/vaultpulse-cloud/vault-backup">GitHub</a><a href="https://github.com/vaultpulse-cloud/vault-backup/blob/main/LICENSE">MIT License</a></nav></div></footer>
+</body>
+</html>
