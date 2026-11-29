@@ -20,6 +20,8 @@ RUN apk add --no-cache ca-certificates tzdata git git-lfs && \
 WORKDIR /app
 COPY --from=builder /app/server /app/server
 COPY --from=frontend /app/frontend/out /app/public
+COPY LICENSE NOTICE /app/
+COPY LICENSES /app/LICENSES
 ENV PUBLIC_DIR=/app/public
 USER app
 EXPOSE 8080

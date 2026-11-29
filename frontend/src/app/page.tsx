@@ -143,7 +143,7 @@ export default function LandingPage() {
       </header>
       <main className="mx-auto max-w-6xl space-y-20 px-6 py-16">
         <section className="max-w-3xl space-y-6">
-          <p className="text-sm font-semibold uppercase tracking-widest text-indigo-300">Self-hosted · MIT licensed</p>
+          <p className="text-sm font-semibold uppercase tracking-widest text-indigo-300">Self-hosted · Apache 2.0 licensed</p>
           <h1 className="text-4xl font-bold leading-tight md:text-5xl">GitHub repository backups, on your infrastructure.</h1>
           <p className="text-lg text-slate-300">Run Vault Backup yourself, connect a GitHub App, and store repository archives in your own Amazon S3 bucket or Azure Blob container.</p>
           <div className="flex flex-wrap gap-3">
@@ -162,7 +162,7 @@ export default function LandingPage() {
           <p className="text-sm text-slate-400">See the project README for Docker, Helm, secrets and GitHub App setup. GitHub repository settings, secrets and branch protections are not restored; test your recovery process regularly.</p>
         </section>
       </main>
-      <footer className="border-t border-slate-800 px-6 py-8 text-center text-sm text-slate-400">Vault Backup · MIT License</footer>
+      <footer className="border-t border-slate-800 px-6 py-8 text-center text-sm text-slate-400">Vault Backup · Apache License 2.0</footer>
       {/* Auth Modal (Sign In / Register / MFA Challenge) */}
       {isAuthModalOpen && (
         <div className="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 flex items-center justify-center p-4">

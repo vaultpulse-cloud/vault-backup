@@ -1,0 +1,10 @@
+Vault Backup
+Copyright (c) 2026 VaultPulse
+Copyright (c) 2026 Vault Backup contributors
+
+Earlier versions were distributed under the MIT license. Their copyright and
+license notice is retained in LICENSES/MIT-legacy.txt.
+
+The source repository's bundled Backup Policy Guard GitHub Action includes
+third-party software. Its license notice is provided in
+backup-policy-guard/dist/licenses.txt.
