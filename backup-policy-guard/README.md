@@ -58,4 +58,5 @@ npm test
 npm run build
 ```
 
-`dist/index.js` is the bundled runtime entry point used by the action and should be committed when publishing a release.
+`dist/index.js` is the bundled runtime entry point used by the action. Commit it
+with `dist/licenses.txt`, which contains notices for bundled dependencies.

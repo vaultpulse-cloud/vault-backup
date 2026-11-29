@@ -4,7 +4,7 @@
   "private": true,
   "description": "GitHub Action that checks AWS backup controls in Terraform and CloudFormation",
   "scripts": {
-    "build": "ncc build src/index.js -o dist",
+    "build": "ncc build src/index.js -o dist --license licenses.txt",
     "test": "node --test"
   },
   "dependencies": {
@@ -12,5 +12,6 @@
   },
   "devDependencies": {
     "@vercel/ncc": "^0.38.3"
-  }
+  },
+  "license": "Apache-2.0"
 }

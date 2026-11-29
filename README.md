@@ -123,4 +123,6 @@ Integration tests run migrations against the supplied database; never use produc
 
 Issues and pull requests are welcome. Please include a clear description and tests for behavioral changes. Do not include secrets or customer data.
 
-MIT — see [LICENSE](LICENSE).
+Apache License 2.0 — see [LICENSE](LICENSE) and [NOTICE](NOTICE). Earlier
+versions were released under MIT; third-party dependencies retain their own
+licenses.
