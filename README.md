@@ -109,7 +109,7 @@ S3 and Azure credentials are configured per GitHub connection in the dashboard. 
 
 ## Development and testing
 
-The application uses Go, PostgreSQL, Next.js and Git/LFS. `docker compose up --build` runs the integrated build. For backend tests:
+The application uses Go, PostgreSQL, Next.js and Git/LFS. See [CONTRIBUTING.md](CONTRIBUTING.md) for development and pull request guidance. `docker compose up --build` runs the integrated build. For backend tests:
 
 ```sh
 go test ./...
@@ -117,11 +117,11 @@ go test ./...
 VAULTPULSE_TEST_DATABASE_URL='postgres://user:password@localhost:5432/testdb?sslmode=disable' go test -p 1 ./...
 ```
 
-Integration tests run migrations against the supplied database; never use production. For the frontend: `cd frontend && npm ci && NEXT_PUBLIC_API_URL=/api/v1 npm run build`. The CI workflow tests against PostgreSQL, builds the frontend, lints the chart and builds a container image; GHCR publishing occurs only after this repository is pushed and the workflow runs.
+Integration tests run migrations against the supplied database; never use production. For the frontend: `cd frontend && npm ci && npm run lint && NEXT_PUBLIC_API_URL=/api/v1 npm run build`. The CI workflow tests against PostgreSQL, checks the frontend and Backup Policy Guard, lints the chart and builds a container image; GHCR publishing occurs only after this repository is pushed and the workflow runs.
 
 ## Contributing and license
 
-Issues and pull requests are welcome. Please include a clear description and tests for behavioral changes. Do not include secrets or customer data.
+Issues and pull requests are welcome. See the [contributing guide](CONTRIBUTING.md), [code of conduct](CODE_OF_CONDUCT.md) and [maintainers](MAINTAINERS.md). Report vulnerabilities privately as described in the [security policy](SECURITY.md).
 
 Apache License 2.0 — see [LICENSE](LICENSE) and [NOTICE](NOTICE). Earlier
 versions were released under MIT; third-party dependencies retain their own
