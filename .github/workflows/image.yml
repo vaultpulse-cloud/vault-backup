@@ -41,6 +41,8 @@ jobs:
           cache-dependency-path: frontend/package-lock.json
       - run: npm ci --no-audit --no-fund
         working-directory: frontend
+      - run: npm run lint
+        working-directory: frontend
       - run: npm run build
         working-directory: frontend
         env:
@@ -50,8 +52,28 @@ jobs:
           version: v3.16.4
       - run: helm lint charts/vault-backup --set existingSecret=example --set image.repository=example/vault-backup --set image.tag=test --set frontendURL=https://example.com --set backendURL=https://example.com
 
+  policy-guard:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: backup-policy-guard
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: backup-policy-guard/package-lock.json
+      - run: npm ci
+      - run: npm test
+      - run: npm run build
+      - run: |
+          mkdir -p "$RUNNER_TEMP/guard-smoke"
+          printf 'resource "aws_db_instance" "example" { backup_retention_period = 1 }\n' > "$RUNNER_TEMP/guard-smoke/example.tf"
+          INPUT_SCAN_PATH="$RUNNER_TEMP/guard-smoke" INPUT_FAIL_ON=never node dist/index.js
+
   image:
-    needs: test
+    needs: [test, policy-guard]
     runs-on: ubuntu-latest
     permissions:
       contents: read
