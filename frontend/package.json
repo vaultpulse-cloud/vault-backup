@@ -11,7 +11,7 @@
   "dependencies": {
     "html2canvas-pro": "^2.4.1",
     "jspdf": "^4.2.1",
-    "lucide-react": "^1.37.0",
+    "lucide-react": "^1.88.0",
     "next": "16.4.6",
     "react": "19.2.8",
     "react-dom": "19.2.8"
