@@ -47,7 +47,7 @@ jobs:
         working-directory: frontend
         env:
           NEXT_PUBLIC_API_URL: /api/v1
-      - uses: azure/setup-helm@v4
+      - uses: azure/setup-helm@v5
         with:
           version: v3.16.4
       - run: helm lint charts/vault-backup --set existingSecret=example --set image.repository=example/vault-backup --set image.tag=test --set frontendURL=https://example.com --set backendURL=https://example.com
