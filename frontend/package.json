@@ -11,10 +11,10 @@
   "dependencies": {
     "html2canvas-pro": "^2.4.1",
     "jspdf": "^4.2.1",
-    "lucide-react": "^1.37.0",
-    "next": "16.4.6",
-    "react": "19.2.8",
-    "react-dom": "19.2.8"
+    "lucide-react": "^1.88.0",
+    "next": "16.5.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4",
@@ -22,7 +22,7 @@
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "eslint": "^9",
-    "eslint-config-next": "16.4.6",
+    "eslint-config-next": "16.5.1",
     "tailwindcss": "^4",
     "typescript": "^5"
   },
