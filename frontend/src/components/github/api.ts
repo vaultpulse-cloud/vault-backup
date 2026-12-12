@@ -37,6 +37,7 @@ export const planNames: Record<string, string> = { free: "Free", basic: "Free", 
 export const planPausedMessage = "This GitHub connection is unavailable.";
 
 export interface GitHubRepository {
+  backup_interval: string;
   id: string;
   github_repo_id: number;
   full_name: string;

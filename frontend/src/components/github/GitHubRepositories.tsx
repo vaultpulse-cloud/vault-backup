@@ -4,6 +4,7 @@ import React, { useCallback, useEffect, useRef, useState } from "react";
 import { AlertCircle, CheckCircle2, ChevronDown, GitBranch, History, LoaderCircle, Lock, Play, RefreshCw, RotateCcw, Save, Search, Settings } from "lucide-react";
 import RestoreModal from "./RestoreModal";
 import BulkRestoreModal from "./BulkRestoreModal";
+import BackupIntervalSettings from "./BackupIntervalSettings";
 import {
   APIError,
   buttonPrimary,
@@ -31,6 +32,7 @@ interface InstallationState {
 }
 
 async function fetchAll(token: string) {
+  const interval = await githubAPI<{ backup_interval: string }>(token, "/organization/backup-interval", {}, "Could not load workspace backup interval");
   const all = (await githubAPI<GitHubInstallation[] | null>(token, "/github/installations", {}, "Could not load GitHub connections")) ?? [];
   const active = all.filter((installation) => installation.status === "active");
   const loaded = await Promise.all(active.map(async (installation) => {
@@ -51,7 +53,7 @@ async function fetchAll(token: string) {
     };
     return [installation.id, item] as const;
   }));
-  return { active, state: Object.fromEntries(loaded) };
+  return { active, state: Object.fromEntries(loaded), interval: interval.backup_interval };
 }
 
 /** Repository selection, on-demand backups, run history and restores for every connected GitHub account. */
@@ -79,6 +81,7 @@ export default function GitHubRepositories({
   const [createdNames, setCreatedNames] = useState<Record<string, string>>({});
   const [error, setError] = useState("");
   const [notice, setNotice] = useState("");
+  const [workspaceInterval, setWorkspaceInterval] = useState("");
 
   const patch = (installationID: string, update: Partial<InstallationState>) =>
     setState((current) => ({ ...current, [installationID]: { ...current[installationID], ...update } }));
@@ -91,16 +94,30 @@ export default function GitHubRepositories({
     setState((current) => ({ ...current, [installationID]: { ...current[installationID], backups: backups ?? [], restores: restores ?? [] } }));
   }, [token]);
 
-  const apply = useCallback((request: Promise<{ active: GitHubInstallation[]; state: Record<string, InstallationState> }>) => request
+  const apply = useCallback((request: Promise<{ active: GitHubInstallation[]; state: Record<string, InstallationState>; interval: string }>) => request
     .then((data) => {
       setInstallations(data.active);
       setState(data.state);
+      setWorkspaceInterval(data.interval);
       setError("");
     })
     .catch((loadError: unknown) => setError(errorMessage(loadError, "Could not load repositories")))
     .finally(() => setLoading(false)), []);
 
   const load = useCallback(() => apply(fetchAll(token)), [token, apply]);
+
+  const refreshIntervals = async () => {
+    try {
+      const data = await fetchAll(token);
+      setWorkspaceInterval(data.interval);
+      setState((current) => Object.fromEntries(Object.entries(current).map(([id, item]) => {
+        const refreshed = new Map(data.state[id]?.repositories.map((repository) => [repository.id, repository]));
+        return [id, { ...item, repositories: item.repositories.map((repository) => refreshed.get(repository.id) ?? repository) }];
+      })));
+    } catch (refreshError) {
+      setError(errorMessage(refreshError, "Could not refresh backup intervals"));
+    }
+  };
 
   useEffect(() => {
     if (token) void apply(fetchAll(token));
@@ -224,6 +241,24 @@ export default function GitHubRepositories({
         </div>
       </div>
 
+      {!loading && workspaceInterval && (
+        <div className="rounded-xl border border-slate-800 bg-slate-900/40 p-4 space-y-2">
+          <BackupIntervalSettings
+            key={workspaceInterval}
+            token={token}
+            path="/organization/backup-interval"
+            initialInterval={workspaceInterval}
+            canManage={canManage}
+            label="Workspace backup interval"
+            onSaved={(interval) => {
+              setWorkspaceInterval(interval);
+              void refreshIntervals();
+            }}
+          />
+          <p className="text-xs text-slate-500">Use 1d for one day, 24h for 24 hours, or 1m for one minute. Repository overrides take precedence. Changing an interval schedules the next backup from now.</p>
+        </div>
+      )}
+
       {(error || notice) && (
         <div className={`flex items-start gap-2 rounded-lg border p-3 text-xs ${
           error ? "border-rose-500/30 bg-rose-500/10 text-rose-300" : "border-emerald-500/30 bg-emerald-500/10 text-emerald-300"
@@ -331,6 +366,27 @@ export default function GitHubRepositories({
                         {repository.repository_plan_paused ? " · Unavailable" : ""}
                         {repository.backup_enabled ? ` · Last backup ${relativeTime(repository.last_backup_at)}` : ""}
                         {repository.backup_enabled && !repository.repository_plan_paused && repository.next_backup_at && item.storageConfigured ? ` · Next ${relativeTime(repository.next_backup_at)}` : ""}
+                      </div>
+                      <div className="mt-2">
+                        <BackupIntervalSettings
+                          key={`${repository.id}:${repository.backup_interval}:${workspaceInterval}`}
+                          token={token}
+                          path={`/github/installations/${installation.id}/repositories/${repository.id}/backup-interval`}
+                          initialInterval={repository.backup_interval || ""}
+                          workspaceInterval={workspaceInterval}
+                          canManage={manage}
+                          label={`Backup interval for ${repository.full_name}`}
+                          onSaved={(interval) => {
+                            setState((current) => ({
+                              ...current,
+                              [installation.id]: {
+                                ...current[installation.id],
+                                repositories: current[installation.id].repositories.map((item) => item.id === repository.id ? { ...item, backup_interval: interval } : item),
+                              },
+                            }));
+                            void refreshIntervals();
+                          }}
+                        />
                       </div>
                     </div>
                     {repository.backup_enabled && (

@@ -146,7 +146,26 @@ func TestPostgresQueries(t *testing.T) {
 		t.Fatal(err)
 	}
 
+	if err := tx.Model(&models.Organization{}).Where("id = ?", orgID).Update("backup_interval", "2h").Error; err != nil {
+		t.Fatal(err)
+	}
+	if err := tx.Model(&stored[0]).Updates(map[string]any{"backup_interval": "1m", "next_backup_at": time.Now().Add(-48 * time.Hour)}).Error; err != nil {
+		t.Fatal(err)
+	}
 	service.enqueueScheduledBackups()
+	if err := tx.First(&stored[0], "id = ?", stored[0].ID).Error; err != nil {
+		t.Fatal(err)
+	}
+	if stored[0].NextBackupAt == nil || time.Until(*stored[0].NextBackupAt) > time.Minute || time.Until(*stored[0].NextBackupAt) < 50*time.Second {
+		t.Fatal("scheduler did not honor repository interval")
+	}
+	var inherited models.GitHubRepository
+	if err := tx.First(&inherited, "installation_id = ?", extra.ID).Error; err != nil {
+		t.Fatal(err)
+	}
+	if inherited.NextBackupAt == nil || time.Until(*inherited.NextBackupAt) < 119*time.Minute || time.Until(*inherited.NextBackupAt) > 2*time.Hour {
+		t.Fatal("scheduler did not honor workspace interval")
+	}
 	runs, err := service.ListRuns(orgID, installation.ID, 10)
 	if err != nil || len(runs) != 1 {
 		t.Fatalf("ListRuns = %d, %v", len(runs), err)

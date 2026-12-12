@@ -86,10 +86,11 @@ func (r OrgRole) IsValidInviteRole() bool {
 
 // Organization represents a multi-tenant SaaS workspace
 type Organization struct {
-	ID          string `gorm:"primaryKey;type:varchar(64)" json:"id"`
-	Name        string `gorm:"type:varchar(255);not null" json:"name"`
-	Description string `gorm:"type:text" json:"description,omitempty"`
-	Website     string `gorm:"type:varchar(255)" json:"website,omitempty"`
+	BackupInterval string `gorm:"type:varchar(32);not null;default:'1d'" json:"backup_interval"`
+	ID             string `gorm:"primaryKey;type:varchar(64)" json:"id"`
+	Name           string `gorm:"type:varchar(255);not null" json:"name"`
+	Description    string `gorm:"type:text" json:"description,omitempty"`
+	Website        string `gorm:"type:varchar(255)" json:"website,omitempty"`
 
 	CreatedAt time.Time      `json:"created_at"`
 	UpdatedAt time.Time      `json:"updated_at"`
@@ -187,6 +188,7 @@ type GitHubInstallState struct {
 // GitHubRepository tracks the repositories visible to one App installation.
 // Selection is tenant-scoped and does not grant any additional GitHub access.
 type GitHubRepository struct {
+	BackupInterval string     `gorm:"type:varchar(32);not null;default:''" json:"backup_interval"`
 	ID             string     `gorm:"primaryKey;type:varchar(64)" json:"id"`
 	InstallationID string     `gorm:"uniqueIndex:idx_github_install_repo;type:varchar(64);not null" json:"installation_id"`
 	GitHubRepoID   int64      `gorm:"uniqueIndex:idx_github_install_repo;not null" json:"github_repo_id"`

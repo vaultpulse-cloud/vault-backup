@@ -715,6 +715,10 @@ func (s *Service) enqueueScheduledBackups() {
 			if err := tx.First(&installation, "id = ?", repository.InstallationID).Error; err != nil {
 				return err
 			}
+			var organization models.Organization
+			if err := tx.Clauses(clause.Locking{Strength: "UPDATE"}).First(&organization, "id = ?", installation.OrgID).Error; err != nil {
+				return err
+			}
 			if err := lockConfiguredDestination(tx, installation.OrgID, installation.ID); err != nil {
 				return err
 			}
@@ -726,6 +730,10 @@ func (s *Service) enqueueScheduledBackups() {
 				return err
 			}
 			scheduledFor := now
+			interval, err := EffectiveBackupInterval(organization.BackupInterval, current.BackupInterval)
+			if err != nil {
+				return err
+			}
 			if current.NextBackupAt != nil {
 				scheduledFor = *current.NextBackupAt
 			}
@@ -738,7 +746,11 @@ func (s *Service) enqueueScheduledBackups() {
 			if err := tx.Clauses(clause.OnConflict{DoNothing: true}).Create(&run).Error; err != nil {
 				return err
 			}
-			return tx.Model(&current).Update("next_backup_at", scheduledFor.Add(24*time.Hour)).Error
+			next := scheduledFor.Add(interval)
+			if !next.After(now) {
+				next = now.Add(interval)
+			}
+			return tx.Model(&current).Update("next_backup_at", next).Error
 		})
 		if err == gorm.ErrRecordNotFound {
 			continue
