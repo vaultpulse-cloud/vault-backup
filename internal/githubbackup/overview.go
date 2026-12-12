@@ -9,8 +9,7 @@ import (
 )
 
 const (
-	// A protected repository is "stale" when its newest successful backup is
-	// older than this; daily schedules leave a couple of hours of slack.
+	// Default daily freshness threshold; configured intervals also allow two hours of slack.
 	staleBackupAge   = 26 * time.Hour
 	overviewDays     = 14
 	overviewRunLimit = 10000
@@ -79,6 +78,7 @@ type OverviewInstallation struct {
 }
 
 type OverviewRepository struct {
+	backupInterval    time.Duration
 	ID                string     `json:"id"`
 	InstallationID    string     `json:"installation_id"`
 	AccountLogin      string     `json:"account_login"`
@@ -159,6 +159,10 @@ func BuildOverview(db *gorm.DB, orgID string, now time.Time) (*Overview, error) 
 	}
 	if len(installationIDs) == 0 {
 		return overview, nil
+	}
+	var organization models.Organization
+	if err := db.First(&organization, "id = ?", orgID).Error; err != nil {
+		return nil, err
 	}
 
 	var destinations []models.GitHubStorageDestination
@@ -333,6 +337,11 @@ func BuildOverview(db *gorm.DB, orgID string, now time.Time) (*Overview, error) 
 			Private:        repository.Private,
 			NextBackupAt:   repository.NextBackupAt,
 		}
+		interval, err := EffectiveBackupInterval(organization.BackupInterval, repository.BackupInterval)
+		if err != nil {
+			return nil, err
+		}
+		item.backupInterval = interval
 		var latestDone *models.GitHubBackupRun
 		if repoStats := stats[repository.ID]; repoStats != nil {
 			latestDone = repoStats.latestDone
@@ -387,6 +396,10 @@ func BuildOverview(db *gorm.DB, orgID string, now time.Time) (*Overview, error) 
 }
 
 func repositoryHealth(repository OverviewRepository, latestDone *models.GitHubBackupRun, storageConfigured bool, now time.Time) string {
+	staleAge := staleBackupAge
+	if repository.backupInterval > 0 {
+		staleAge = repository.backupInterval
+	}
 	switch {
 	case !storageConfigured:
 		return HealthNoStorage
@@ -394,7 +407,9 @@ func repositoryHealth(repository OverviewRepository, latestDone *models.GitHubBa
 		return HealthFailing
 	case repository.LastSuccessAt == nil:
 		return HealthPending
-	case now.Sub(*repository.LastSuccessAt) > staleBackupAge:
+	case repository.backupInterval > 0 && now.Sub(*repository.LastSuccessAt) > staleAge && now.Sub(*repository.LastSuccessAt)-staleAge > 2*time.Hour:
+		return HealthStale
+	case repository.backupInterval == 0 && now.Sub(*repository.LastSuccessAt) > staleAge:
 		return HealthStale
 	default:
 		return HealthHealthy

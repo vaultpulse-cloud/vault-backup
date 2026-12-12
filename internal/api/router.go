@@ -72,6 +72,7 @@ func NewRouter(server *Server) http.Handler {
 			r.Get("/github/installations/{id}/repositories", server.ListGitHubRepositories)
 			r.Get("/github/installations/{id}/repositories/selected", server.ListSelectedGitHubRepositories)
 			r.Put("/github/installations/{id}/repositories/selection", server.UpdateGitHubRepositorySelection)
+			r.Put("/github/installations/{id}/repositories/{repositoryID}/backup-interval", server.SetRepositoryBackupInterval)
 			r.Get("/github/installations/{id}/storage", server.GetGitHubStorageDestination)
 			r.Put("/github/installations/{id}/storage", server.SaveGitHubStorageDestination)
 			r.Post("/github/installations/{id}/storage/test", server.TestGitHubStorageDestination)
@@ -91,6 +92,8 @@ func NewRouter(server *Server) http.Handler {
 
 			// Organization Management
 			r.Route("/organization", func(r chi.Router) {
+				r.Get("/backup-interval", server.GetBackupInterval)
+				r.Put("/backup-interval", server.SetBackupInterval)
 				r.Get("/", server.GetCurrentOrg)
 				r.Post("/", server.CreateOrganization)
 				r.Put("/", server.UpdateOrganization)

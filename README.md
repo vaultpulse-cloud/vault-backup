@@ -92,6 +92,19 @@ These are early-release guides; the Kubernetes and ECS deployments have not yet 
 
 ## Configuration
 
+### Backup intervals
+
+Owners, admins and maintainers can set the workspace backup interval in
+Repositories & backups. Use a positive whole number followed by `d` (days),
+`h` (hours) or `m` (minutes): `1d`, `24h` and `1m` are accepted. The default
+is `1d`. Each repository can override the workspace interval; leave its
+interval blank to inherit the workspace setting.
+
+Changing an interval schedules the next enabled backup from the time of the
+change and does not change already queued runs. Workspace changes leave
+repository overrides untouched. The scheduler polls every 30 seconds, so
+intervals are not exact execution-time guarantees; jobs may wait for a worker.
+
 | Variable | Purpose |
 |---|---|
 | `DATABASE_URL` | PostgreSQL DSN; use TLS for remote databases. Compose supplies it automatically. |
